@@ -1,0 +1,6 @@
+# Redirect both HTTP and HTTPS to the existing INOV website.
+# Leave certificate validation requests available to OVH / Let's Encrypt.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+RewriteRule ^(.*)$ https://www.inov-medecine-nucleaire.com/$1 [R=301,L,NE]
